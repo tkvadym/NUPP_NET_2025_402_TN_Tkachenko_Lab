@@ -44,8 +44,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="CrudService.cs" />
-    <Compile Include="ICrudService.cs" />
+    <Compile Include="CrudServiceAsync.cs" />
+    <Compile Include="ICrudServiceAsync.cs" />
     <Compile Include="MenuItemExtensions.cs" />
     <Compile Include="Dessert.cs" />
     <Compile Include="Beverage.cs" />
