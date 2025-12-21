@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Restaurant.Infrastructure.Models;
+
 
 namespace Restaurant.Infrastructure
 {
-    public class RestaurantContext : DbContext
+    public class RestaurantContext : IdentityDbContext<User>
     {
         // DbSet для кожної таблиці
         public DbSet<MenuItemModel> MenuItems { get; set; }

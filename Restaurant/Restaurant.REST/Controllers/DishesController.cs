@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Restaurant.Common;
 using Restaurant.Infrastructure;
@@ -71,6 +72,7 @@ namespace Restaurant.REST.Controllers
         /// </summary>
         /// <param name="createDto">Дані для створення страви</param>
         /// <returns>Створена страва</returns>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpPost]
         public async Task<ActionResult<DishDto>> CreateDish([FromBody] CreateDishDto createDto)
         {
@@ -117,6 +119,7 @@ namespace Restaurant.REST.Controllers
         /// <param name="id">Ідентифікатор страви</param>
         /// <param name="updateDto">Дані для оновлення</param>
         /// <returns>Оновлена страва або 404 якщо не знайдено</returns>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpPut("{id}")]
         public async Task<ActionResult<DishDto>> UpdateDish(Guid id, [FromBody] UpdateDishDto updateDto)
         {
@@ -164,6 +167,7 @@ namespace Restaurant.REST.Controllers
         /// </summary>
         /// <param name="id">Ідентифікатор страви</param>
         /// <returns>204 No Content або 404 якщо не знайдено</returns>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDish(Guid id)
         {
