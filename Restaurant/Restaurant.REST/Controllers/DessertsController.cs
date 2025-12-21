@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Restaurant.Common;
 using Restaurant.Infrastructure;
@@ -66,6 +67,7 @@ namespace Restaurant.REST.Controllers
         /// <summary>
         /// Створити новий десерт
         /// </summary>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpPost]
         public async Task<ActionResult<DessertDto>> CreateDessert([FromBody] CreateDessertDto createDto)
         {
@@ -107,6 +109,7 @@ namespace Restaurant.REST.Controllers
         /// <summary>
         /// Оновити десерт
         /// </summary>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpPut("{id}")]
         public async Task<ActionResult<DessertDto>> UpdateDessert(Guid id, [FromBody] UpdateDessertDto updateDto)
         {
@@ -150,6 +153,7 @@ namespace Restaurant.REST.Controllers
         /// <summary>
         /// Видалити десерт
         /// </summary>
+        [Authorize(Roles = "Manager,Admin")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDessert(Guid id)
         {
